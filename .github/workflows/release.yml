@@ -51,7 +51,7 @@ jobs:
         shell: bash
         run: |
           tag="${{ steps.version.outputs.version }}"
-          if git rev-parse --verify --quiet "refs/tags/$tag" > /dev/null; then
+          if git ls-remote --tags --exit-code origin "refs/tags/$tag" > /dev/null; then
             echo "Tag $tag already exists, nothing to do."
             exit 0
           fi
