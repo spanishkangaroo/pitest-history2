@@ -29,14 +29,14 @@
 	</properties>
 
 	<scm>
-		<url>https://github.com/pitest/pitest-history-plugin</url>
+		<url>https://github.com/spanishkangaroo/pitest-history2</url>
 		<!-- must use https url rather than git one for tagging to work from github actions -->
-		<developerConnection>scm:git:https://github.com/pitest/pitest-history.git</developerConnection>
+		<developerConnection>scm:git:https://github.com/spanishkangaroo/pitest-history2.git</developerConnection>
 		<tag>HEAD</tag>
 	</scm>
 
 	<issueManagement>
-		<url>https://github.com/hcoles/pitest/issues</url>
+		<url>https://github.com/spanishkangaroo/pitest-history2/issues</url>
 		<system>GitHub</system>
 	</issueManagement>
 	<developers>

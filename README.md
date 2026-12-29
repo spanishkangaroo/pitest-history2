@@ -1,4 +1,6 @@
-**This plugin is looking for a maintainer**
+**This plugin is maintained at [spanishkangaroo/pitest-history2](https://github.com/spanishkangaroo/pitest-history2).**
+
+This repository is the public continuation of [pitest/pitest-history](https://github.com/pitest/pitest-history), originally created by Henry Coles. It remains Apache-2.0 licensed and contributions are welcome.
 
 # Pitest History Plugin
 
