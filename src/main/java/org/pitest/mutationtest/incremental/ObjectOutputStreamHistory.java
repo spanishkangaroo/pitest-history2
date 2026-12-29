@@ -120,6 +120,8 @@ public class ObjectOutputStreamHistory implements History {
   private final Map<MutationIdentifier, MutationStatusTestPair> previousResults   = new HashMap<>();
   private final Map<ClassName, ClassHistory>                    previousClassPath = new HashMap<>();
   private CoverageDatabase coverageData;
+  private int              resultsRecorded;
+  private int              classPathRecordedSize;
 
   public ObjectOutputStreamHistory(CodeSource code, WriterFactory output,
                                    final Optional<Reader> input) {
@@ -139,6 +141,7 @@ public class ObjectOutputStreamHistory implements History {
     output.println(serialize(new IdResult(
         result.getDetails().getId(), result.getStatusTestPair())));
     output.flush();
+    this.resultsRecorded++;
   }
 
   @Override
@@ -150,7 +153,11 @@ public class ObjectOutputStreamHistory implements History {
 
   @Override
   public void close() {
-
+    this.outputFactory.close();
+    if (this.classPathRecordedSize > 0) {
+      LOG.info("History written " + this.resultsRecorded
+          + " mutation results for " + this.classPathRecordedSize + " classes");
+    }
   }
 
   @Override
@@ -158,6 +165,8 @@ public class ObjectOutputStreamHistory implements History {
     if (this.input != null) {
       restoreClassPath();
       restoreResults();
+      LOG.info("History restored " + this.previousResults.size()
+          + " mutation results for " + this.previousClassPath.size() + " classes");
       try {
         this.input.close();
       } catch (final IOException e) {
@@ -180,6 +189,8 @@ public class ObjectOutputStreamHistory implements History {
             .map(ClassHash::getHierarchicalId)
             .sorted(Comparator.comparing(HierarchicalClassId::getName))
             .collect(Collectors.toList());
+
+    this.classPathRecordedSize = ids.size();
 
     final PrintWriter output = this.outputFactory.create();
     output.println(ids.size());
