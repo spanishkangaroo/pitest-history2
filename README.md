@@ -1,4 +1,6 @@
-**This plugin is looking for a maintainer**
+**This plugin is maintained at [spanishkangaroo/pitest-history2](https://github.com/spanishkangaroo/pitest-history2).**
+
+This repository is the public continuation of [pitest/pitest-history](https://github.com/pitest/pitest-history), originally created by Henry Coles. It remains Apache-2.0 licensed and contributions are welcome.
 
 # Pitest History Plugin
 
@@ -6,6 +8,11 @@ Adds support for basic incremental analysis to Pitest.
 
 This functionality was originally included in the main pitest codebase, but has been moved to this plugin
 for easier maintenance.
+
+## Requirements
+
+* Java 11 or later
+* Pitest 1.23.0 or later
 
 ## Usage
 
@@ -19,7 +26,7 @@ Install the plugin as described below. Incremental analysis can then be enabled 
       <plugin>
         <groupId>org.pitest</groupId>
         <artifactId>pitest-maven</artifactId>
-        <version>1.23.0</version>
+        <version>1.30.2</version>
         <dependencies>
           <dependency>
             <groupId>org.pitest</groupId>
