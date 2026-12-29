@@ -1,0 +1,5 @@
+# Default owner for all repository files.
+* @spanishkangaroo
+
+# Keep CI, dependency, and security configuration under maintainer ownership.
+/.github/ @spanishkangaroo
