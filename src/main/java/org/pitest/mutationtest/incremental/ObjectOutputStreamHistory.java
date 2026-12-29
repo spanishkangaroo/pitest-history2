@@ -117,6 +117,10 @@ public class ObjectOutputStreamHistory implements History {
   private final CodeSource code;
   private final WriterFactory                                   outputFactory;
   private final BufferedReader                                  input;
+  // Cached, factory-owned writer. The WriterFactory owns the underlying
+  // PrintWriter (and may reuse a single instance across calls), so it must not
+  // be closed here; it is closed via outputFactory.close() in close().
+  private PrintWriter                                           output;
   private final Map<MutationIdentifier, MutationStatusTestPair> previousResults   = new HashMap<>();
   private final Map<ClassName, ClassHistory>                    previousClassPath = new HashMap<>();
   private CoverageDatabase coverageData;
@@ -137,10 +141,12 @@ public class ObjectOutputStreamHistory implements History {
 
   @Override
   public void recordResult(final MutationResult result) {
-    final PrintWriter output = this.outputFactory.create();
-    output.println(serialize(new IdResult(
+    if (this.output == null) {
+      this.output = this.outputFactory.create();
+    }
+    this.output.println(serialize(new IdResult(
         result.getDetails().getId(), result.getStatusTestPair())));
-    output.flush();
+    this.output.flush();
     this.resultsRecorded++;
   }
 
@@ -192,14 +198,16 @@ public class ObjectOutputStreamHistory implements History {
 
     this.classPathRecordedSize = ids.size();
 
-    final PrintWriter output = this.outputFactory.create();
-    output.println(ids.size());
+    if (this.output == null) {
+      this.output = this.outputFactory.create();
+    }
+    this.output.println(ids.size());
     for (final HierarchicalClassId each : ids) {
       final ClassHistory coverage = new ClassHistory(each,
               coverageData.getCoverageIdForClass(each.getName()).toString(16));
-      output.println(serialize(coverage));
+      this.output.println(serialize(coverage));
     }
-    output.flush();
+    this.output.flush();
   }
 
 
