@@ -51,7 +51,7 @@ class IncrementalAnalyser implements MutationAnalyser {
   }
 
   private void logTotals() {
-    int numberOfReducedMutations = 0;
+    long numberOfReducedMutations = 0L;
     for (final Entry<DetectionStatus, Long> each : this.preAnalysed.entrySet()) {
       final Long numberOfMutationsInStatus = each.getValue();
       final DetectionStatus mutationStatus = each.getKey();
