@@ -52,16 +52,13 @@ public class IncrementalAnalyserTest {
 
 
   @Before
-  public void configureLogCatcher() {
+  public void setUp() {
     logCatcher = new LogCatcher();
     final Logger logger = Log.getLogger();
 
     logger.addHandler(logCatcher);
     logger.setLevel(Level.ALL);
-  }
 
-  @Before
-  public void setUp() {
     MockitoAnnotations.openMocks(this);
     this.testee = new IncrementalAnalyser(this.history, this.coverage);
   }
