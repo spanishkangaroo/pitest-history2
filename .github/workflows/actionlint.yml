@@ -72,7 +72,7 @@ jobs:
 
       - name: actionlint
         if: steps.changed.outputs.files != ''
-        uses: raven-actions/actionlint@v2.3.0
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
         with:
           files: ${{ steps.changed.outputs.files }}
           cache: false
