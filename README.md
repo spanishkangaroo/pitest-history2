@@ -12,7 +12,7 @@ for easier maintenance.
 ## Requirements
 
 * Java 11 or later
-* Pitest 1.23.0 or later
+* Pitest 1.16.2 or later (see [Compatibility](#compatibility) for the verified versions)
 
 ## Usage
 
