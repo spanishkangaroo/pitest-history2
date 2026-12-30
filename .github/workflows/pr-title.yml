@@ -1,0 +1,28 @@
+name: PR title
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  pull-requests: read
+jobs:
+  pr-title:
+    name: PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate conventional commit title
+        shell: bash
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|revert|docs|refactor|build|ci|test|chore)(\([a-z0-9][a-z0-9._-]*\))?!?: .+'
+          if [[ ! "$PR_TITLE" =~ $pattern ]]; then
+            echo "::error::PR title '$PR_TITLE' does not follow Conventional Commits."
+            echo "Expected format: <type>(optional scope)!: <description>"
+            echo "Allowed types: feat, fix, perf, revert, docs, refactor, build, ci, test, chore"
+            echo "Examples:"
+            echo "  feat: add incremental history cache"
+            echo "  fix(history): prevent int overflow"
+            echo "  feat!: move Maven coordinates to es.cuadril"
+            exit 1
+          fi
