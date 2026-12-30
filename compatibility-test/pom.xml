@@ -36,7 +36,7 @@
         <version>${pitest.version}</version>
         <dependencies>
           <dependency>
-            <groupId>org.pitest</groupId>
+            <groupId>es.cuadril</groupId>
             <artifactId>pitest-history-plugin</artifactId>
             <version>${history.plugin.version}</version>
           </dependency>

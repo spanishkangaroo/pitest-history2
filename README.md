@@ -29,7 +29,7 @@ Install the plugin as described below. Incremental analysis can then be enabled 
         <version>1.30.2</version>
         <dependencies>
           <dependency>
-            <groupId>org.pitest</groupId>
+            <groupId>es.cuadril</groupId>
             <artifactId>pitest-history-plugin</artifactId>
             <version>0.0.1</version>
           </dependency>
