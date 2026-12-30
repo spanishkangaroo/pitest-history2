@@ -1,0 +1,26 @@
+{
+  "release-type": "simple",
+  "include-v-in-tag": false,
+  "include-component-in-tag": false,
+  "bump-minor-pre-major": true,
+  "include-commit-authors": true,
+  "bootstrap-sha": "0c7e06fbe54730db5e75a7988df0940b75764c3d",
+  "changelog-sections": [
+    {"type": "feat", "section": "Features"},
+    {"type": "fix", "section": "Bug Fixes"},
+    {"type": "perf", "section": "Performance"},
+    {"type": "revert", "section": "Reverts"},
+    {"type": "docs", "section": "Documentation"},
+    {"type": "refactor", "section": "Code Refactoring", "hidden": true},
+    {"type": "build", "section": "Build System", "hidden": true},
+    {"type": "ci", "section": "Continuous Integration", "hidden": true},
+    {"type": "test", "section": "Tests", "hidden": true},
+    {"type": "chore", "section": "Miscellaneous Chores", "hidden": true}
+  ],
+  "packages": {
+    ".": {
+      "release-type": "simple",
+      "package-name": "pitest-history-plugin"
+    }
+  }
+}
