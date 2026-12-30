@@ -4,7 +4,11 @@ This repository is the public continuation of [pitest/pitest-history](https://gi
 
 # Pitest History Plugin
 
+[![Maven Central](https://img.shields.io/maven-central/v/es.cuadril/pitest-history-plugin.svg)](https://central.sonatype.com/artifact/es.cuadril/pitest-history-plugin)
+
 Adds support for basic incremental analysis to Pitest.
+
+See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 This functionality was originally included in the main pitest codebase, but has been moved to this plugin
 for easier maintenance.
@@ -31,7 +35,7 @@ Install the plugin as described below. Incremental analysis can then be enabled 
           <dependency>
             <groupId>es.cuadril</groupId>
             <artifactId>pitest-history-plugin</artifactId>
-            <version>0.0.1</version>
+            <version>0.1.0</version>
           </dependency>
         </dependencies>
       </plugin>
